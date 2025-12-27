@@ -12,18 +12,17 @@ def compute_budget(
     eps: float = 1e-6
 ) -> List[float]:
     """
-    מחשב תקציב בעזרת אלגוריתם החציון המוכלל
-    עם פונקציות פנטום ליניאריות וחיפוש בינארי.
+    calculates the budget with generalized median algorithm with linear phantoms functions and binary search
     """
-    n = len(citizen_votes)          # מספר אזרחים
-    m = len(citizen_votes[0])       # מספר סעיפים
+    n = len(citizen_votes)
+    m = len(citizen_votes[0])
     C = total_budget
 
-    # פונקציות הפנטומים הליניאריות
+    # phantom function
     def phantom(i: int, t: float) -> float:
         return C * min(1.0, i * t)
 
-    # מחשב את התקציב עבור t נתון
+    # calcs budget for a given t
     def budget_for_t(t: float) -> List[float]:
         phantoms = [phantom(i, t) for i in range(1, n)]
         result = []
@@ -33,11 +32,11 @@ def compute_budget(
             result.append(generalized_median(all_votes))
         return result
 
-    # פונקציה: סכום התקציב עבור t
+    # budget sum for a given t
     def total_for_t(t: float) -> float:
         return sum(budget_for_t(t))
 
-    # חיפוש בינארי על t ב-[0,1]
+    # binary search on t in [0, 1]
     low, high = 0.0, 1.0
     while high - low > eps:
         mid = (low + high) / 2
@@ -46,7 +45,6 @@ def compute_budget(
         else:
             high = mid
 
-    # התקציב הסופי
     return budget_for_t((low + high) / 2)
 
 
@@ -54,8 +52,6 @@ def main():
     total_budget = 100
     citizen_votes = [[100, 0, 0], [0, 0, 100]]
     result = compute_budget(total_budget, citizen_votes)
-    print([round(x) for x in result])
-    result = compute_budget_no_binary_search(total_budget, citizen_votes)
     print([round(x) for x in result])
 
     result2 = compute_budget(60, [

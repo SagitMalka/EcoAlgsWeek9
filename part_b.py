@@ -55,7 +55,7 @@ def compute_budget_no_binary_search(
             t_star = t0 + (C - s0) / alpha
             return budget(t_star)
 
-    raise RuntimeError("לא נמצא פתרון – סתירה לתיאוריה")
+    raise RuntimeError("could not find a solution")
 
 
 
